@@ -1,3 +1,12 @@
 .DS_Store
 __pycache__/
 *.zip
+
+# Secrets: this repo is public
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p8
+*.p12
