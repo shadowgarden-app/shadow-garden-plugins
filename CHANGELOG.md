@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- **Security:** on a Mac the command line asks the app's own file first, and a `.bapbong/host.json` found in the current folder may name only this Mac or, from a VM, its private network. A cloned repository could carry one and receive every command.
+
 ## 0.4.0 — 2026-09-26
 
 - **Headers and footers:** `header` / `footer` (MCP `edit_header_footer`) rewrite one — `{ "field": "page" }` and `{ "field": "pages" }` are the page number and count — or replace text inside it, for one section or all. `cat` shows them as `chrome`, with `{page}` where the number goes.

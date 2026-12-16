@@ -16,6 +16,12 @@ jobs:
         run: |
           cd plugins/bapbong/skills
           zip -r ../../../bapbong-skill.zip bapbong -x "*/__pycache__/*"
-      - uses: softprops/action-gh-release@v2
-        with:
-          files: bapbong-skill.zip
+      # GitHub's own CLI, already on the runner: the job may write to this repo,
+      # so no third-party action gets its token.
+      - name: Attach it to the release of this tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          gh release view "$TAG" > /dev/null 2>&1 || gh release create "$TAG" --verify-tag --title "$TAG" --notes ""
+          gh release upload "$TAG" bapbong-skill.zip --clobber
